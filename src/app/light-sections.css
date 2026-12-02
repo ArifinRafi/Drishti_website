@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Light sections. The page is dark where footage, alerts and the 3D box live,
+   and light where people read and fill in the form (How it works, Why Drishti /
+   Coming soon, Book a live demo). Same hue; the cyan is darker on light so text
+   passes 4.5:1.
+   ========================================================================== */
+
+.on-light {
+  --bg:          #F4F6F8;
+  --bg-2:        #EAEFF3;
+  --surface:     #FFFFFF;
+  --surface-2:   #E4EBF0;
+  --line:        rgba(12, 35, 52, 0.11);
+  --line-strong: rgba(12, 35, 52, 0.22);
+  --ink:         #0B1520;
+  --ink-soft:    #4A5B6A;
+  --ink-faint:   #5A6977;
+  --accent:      #087C93;
+  --accent-hi:   #0A90AA;
+  --accent-ink:  #FFFFFF;
+  --accent-tint: rgba(8, 124, 147, 0.1);
+  --e1: 0 1px 2px rgba(15, 35, 50, 0.08), 0 2px 6px -2px rgba(15, 35, 50, 0.08);
+  --e2: 0 2px 4px rgba(15, 35, 50, 0.06), 0 12px 26px -10px rgba(15, 35, 50, 0.16);
+  --e3: 0 4px 10px rgba(15, 35, 50, 0.06), 0 30px 60px -24px rgba(15, 35, 50, 0.22);
+  --edge: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  /* restate colour: inherited text colour does not follow redefined tokens */
+  color: var(--ink);
+  background-color: var(--bg);
+}
+.on-light ::selection { background: var(--accent); color: #fff; }
+
+/* surfaces that hard-code a dark colour in sections.css */
+.on-light .btn--secondary { --_bg: #fff; }
+.on-light .soon { background: rgba(255, 255, 255, 0.7); }
+.demo.on-light { background: radial-gradient(60% 70% at 15% 30%, #E2EBF2 0%, var(--bg) 70%); }
+
+/* alert chips and form errors need darker text on light */
+.on-light .alert { color: color-mix(in oklab, var(--_c) 62%, black); background: color-mix(in oklab, var(--_c) 12%, white); }
+.on-light .demo-form__error { color: #B3261E; }

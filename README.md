@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drishti 1.0 website
 
-## Getting Started
+Product website for Drishti 1.0, a product of Roboway Technologies. Built with Next.js 16 (App Router), plain CSS, and `<model-viewer>` for the 3D box.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configure the demo form (Formspree)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a form at [formspree.io](https://formspree.io) and set the email address that should receive requests.
+2. Copy the form's endpoint, for example `https://formspree.io/f/xyzabcd`.
+3. Copy `.env.example` to `.env.local` and set `FORMSPREE_FORM_ID=xyzabcd`. On your host (Vercel, etc.), add the same environment variable.
+4. Restart the server.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each request arrives in your inbox with the subject "Drishti 1.0 demo request: <name>". The visitor's email (if given) is the reply-to address. It includes their phone, organisation, site type, camera count, features of interest and message.
 
-## Learn More
+Until the ID is set, the form says online requests aren't connected yet. It never shows a false "sent".
 
-To learn more about Next.js, take a look at the following resources:
+## Before going live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `NEXT_PUBLIC_SITE_URL` to the real address (e.g. `https://drishti.example.com`) on your host. Share previews (WhatsApp, Facebook, LinkedIn), `sitemap.xml` and `robots.txt` use it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things are
 
-## Deploy on Vercel
+| What | Where |
+|---|---|
+| All website copy and feature text | `src/content/site.ts` |
+| Design system (colours, type, buttons, tags) | `src/app/globals.css` |
+| Section layouts and scroll effects | `src/app/sections.css` |
+| Sections | `src/components/*.tsx` |
+| Demo request API | `src/app/api/demo/route.ts` |
+| Footage, stills, logo | `public/media/` |
+| 3D model (with the "open" animation) | `public/model/drishti-box.glb` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Media notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Stills and clips are cut from `Drishti_1.0_16x9_YouTube_LinkedIn.mp4`. Burned-in captions and the camera label bar are cropped out, because they mention Telegram alerts (coming soon). The vandalism segment is not used, because vandalism isn't in the feature list.
+- `public/media/logo-mark.svg` is a placeholder traced from the film's end card. Replace it with the official logo, and `src/app/icon.svg` too.
+- `public/model/drishti-box.glb` is `Drishti_1.1_Product.glb` plus an `open` animation (the lid lifts 70 mm, then the AI board rises 32 mm). To rebuild it:
+  `python3 scripts/add-open-animation.py ../Drishti_1.1_Product.glb public/model/drishti-box.glb`
+- `box-poster.webp` and `box-open-poster.webp` are still renders of the model. They are shown while the 3D loads and if WebGL is unavailable.

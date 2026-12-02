@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 35 530 535" role="img" aria-label="Drishti">
+  <!-- Placeholder: traced from the video end card. Replace with the official logo file. -->
+  <defs>
+    <linearGradient id="dr-p" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b40a8"/>
+      <stop offset="1" stop-color="#7d66bc"/>
+    </linearGradient>
+    <linearGradient id="dr-c" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#2f8dff"/>
+      <stop offset="1" stop-color="#12e2f6"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dr-p)" d="M96 45 H400 A110 110 0 0 1 510 155 V185 A110 110 0 0 1 400 295 H214 Q178 295 196 326 L265 432 L150 546 Q132 562 108 560 L92 560 Q50 560 50 520 V91 Q50 45 96 45 Z"/>
+  <path fill="url(#dr-c)" d="M265 432 L318 392 Q346 372 378 384 Q394 390 408 402 L544 517 Q566 540 540 554 Q528 559 512 557 Q492 555 478 543 Z"/>
+</svg>
