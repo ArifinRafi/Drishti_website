@@ -1,5 +1,13 @@
 /**
  * The site's public address, used for share images, the sitemap and robots.txt.
- * Set NEXT_PUBLIC_SITE_URL (e.g. https://drishti.example.com) when you deploy.
+ *
+ * Order: NEXT_PUBLIC_SITE_URL if set, else the Vercel project's production
+ * domain, else https://drishti.roboway.tech. Local dev uses localhost.
+ * Share previews need an absolute public address, never localhost.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+const fromEnv =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  (process.env.NODE_ENV === "production" ? "https://drishti.roboway.tech" : "http://localhost:3000");
+
+export const SITE_URL = fromEnv.replace(/\/$/, "");

@@ -34,16 +34,40 @@ const hind = Hind_Siliguri({
   preload: false,
 });
 
+const SHARE_TITLE = "Drishti 1.0 · See every risk. In real time.";
+const SHARE_DESCRIPTION =
+  "A smart CCTV analytics box for garages, parking areas, gates and buildings. On-device AI, no cloud, video never leaves the site.";
+
+// public/share/drishti-1.0-card.jpg. Apps cache previews by URL, so bump ?v=
+// whenever the picture changes.
+const SHARE_IMAGE = {
+  url: "/share/drishti-1.0-card.jpg?v=2",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Drishti 1.0, a product of Roboway Technologies: the smart CCTV analytics box, with the line \"See every risk. In real time.\" and six features: fire and smoke, number plates, crowd monitoring, face recognition, restricted areas and vehicle counting.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Drishti 1.0 · A product of Roboway Technologies",
   description:
     "Drishti 1.0, a product of Roboway Technologies, plugs into the IP cameras you already have and watches them with on-device AI, around the clock. Fire, intrusion, crowds, Bangladeshi number plates, vehicles and faces. No cloud needed.",
+  alternates: { canonical: "/" },
+  // Link previews on WhatsApp, Facebook, LinkedIn, X and others.
   openGraph: {
-    title: "Drishti 1.0 · See every risk. In real time.",
-    description:
-      "A smart CCTV analytics box for garages, parking areas, gates and buildings. On-device AI, no cloud, video never leaves the site.",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    siteName: "Drishti 1.0 · Roboway Technologies",
+    url: "/",
     type: "website",
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
 };
 

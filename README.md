@@ -23,7 +23,11 @@ Until the ID is set, the form says online requests aren't connected yet. It neve
 
 ## Before going live
 
-Set `NEXT_PUBLIC_SITE_URL` to the real address (e.g. `https://drishti.example.com`) on your host. Share previews (WhatsApp, Facebook, LinkedIn), `sitemap.xml` and `robots.txt` use it.
+Set `NEXT_PUBLIC_SITE_URL` to the real address (e.g. `https://drishti.roboway.tech`) on your host. Share previews (WhatsApp, Facebook, LinkedIn), `sitemap.xml` and `robots.txt` use it. If it isn't set, the site uses the Vercel project's production domain, then `https://drishti.roboway.tech`.
+
+## Share card (link previews)
+
+The picture shown when the link is shared is `public/share/drishti-1.0-card.jpg` (1200×630). Its title, description and alt text are in `src/app/layout.tsx`. Apps cache previews by URL, so when you replace the picture, bump `?v=` on `SHARE_IMAGE.url`. To refresh an old preview, paste the link into the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/).
 
 ## Where things are
 
