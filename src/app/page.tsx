@@ -2,6 +2,7 @@ import { Benefits } from "@/components/Benefits";
 import { Dashboard } from "@/components/Dashboard";
 import { Demo } from "@/components/Demo";
 import { Features } from "@/components/Features";
+import { FilmDialog, FilmSection } from "@/components/Film";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -20,6 +21,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Problem />
+        <FilmSection />
         <HowItWorks />
         <Features />
         <SiteUses />
@@ -29,6 +31,7 @@ export default function Home() {
         <Demo />
       </main>
       <Footer />
+      <FilmDialog />
       <MobileCta />
       <RevealObserver />
       <div className="grain" aria-hidden="true" />

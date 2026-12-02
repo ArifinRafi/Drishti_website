@@ -5,6 +5,15 @@
 
 export const CTA_LABEL = "Book a live demo";
 
+/** The product film on YouTube. It must be Public or Unlisted, with embedding allowed. */
+export const film = {
+  youtubeId: "NOlHy-fdYj4",
+  url: "https://youtu.be/NOlHy-fdYj4",
+  title: "Drishti 1.0 in one minute",
+  duration: "1 min",
+  poster: "/media/film-poster.webp",
+};
+
 export const nav = [
   { href: "#how", label: "How it works" },
   { href: "#features", label: "Features" },

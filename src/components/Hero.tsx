@@ -2,9 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef } from "react";
-import { CTA_LABEL } from "@/content/site";
+import { CTA_LABEL, film } from "@/content/site";
 import { loadModelViewer } from "@/lib/modelViewer";
 import { useScrollProgress } from "@/lib/useScrollProgress";
+import { openFilm } from "./Film";
 import { Icon } from "./Icon";
 import { Viewfinder } from "./Viewfinder";
 
@@ -76,10 +77,13 @@ export function Hero() {
               <Icon name="calendar" />
               {CTA_LABEL}
             </a>
-            <a className="link-arrow" href="#how">
-              See how it works
-              <Icon name="arrow" />
-            </a>
+            <button type="button" className="btn btn--secondary hero__film" onClick={openFilm}>
+              <span className="hero__film-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" /></svg>
+              </span>
+              Watch the film
+              <span className="hero__film-len">{film.duration}</span>
+            </button>
           </div>
         </div>
 
